@@ -5,6 +5,7 @@ Project pages, served by GitHub Pages at `https://gtc-gh.github.io/<Project>/`.
 | Folder | Page | Code |
 |---|---|---|
 | [`SATE-Bench/`](SATE-Bench/) | https://gtc-gh.github.io/SATE-Bench/ | https://github.com/gtc-gh/SATE-Bench |
+| [`PLNet-12/`](PLNet-12/) | https://gtc-gh.github.io/PLNet-12/ | https://github.com/gtc-gh/PLNet-12 |
 
 ## Adding a project
 

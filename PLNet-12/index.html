@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLNet-12: Physical Literacy Benchmark</title>
+  <meta name="description" content="PLNet-12: a vision-language benchmark for zero-shot physical literacy analysis across 12 fundamental movements, with temporal action spans, measurements and whole-body skeletons. AJCAI 2025.">
+  <meta property="og:title" content="PLNet-12: A Vision-Language Benchmark for Zero-Shot Physical Literacy Analysis Across 12 Fundamental Movements">
+  <meta property="og:description" content="12 fundamental movement skills, 659 annotated videos, temporal action detection and measurement tasks, 133-keypoint skeletons. AJCAI 2025.">
+  <meta property="og:image" content="static/images/og_teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=20261201g">
+</head>
+<body>
+
+<!-- Shown only when the stylesheet cannot be loaded (e.g. the file is opened in a viewer that does not load linked files). -->
+<div class="file-warning" style="margin:0;padding:12px 16px;background:#fff4d6;border-bottom:1px solid #e0b84f;font:15px/1.5 sans-serif;color:#5c4400">
+  This page needs to be served over HTTP to load its images and styles. Run
+  <code>python3 -m http.server 8000</code> in the root of the site repository and open <code>http://localhost:8000/PLNet-12/</code>,
+  or view it on GitHub Pages.
+</div>
+
+<!-- ============================== NAV ============================== -->
+<nav class="topnav" aria-label="Sections">
+  <div class="container topnav-inner">
+    <a class="topnav-brand" href="#top">PLNet-12</a>
+    <div class="topnav-links">
+      <a href="#overview">Overview</a>
+      <a href="#movements">Movements</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a>
+      <a href="#findings">Findings</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="container">
+    <h1 class="title"><span class="name">PLNet-12</span>: A Vision-Language Benchmark for Zero-Shot Physical Literacy Analysis Across 12 Fundamental Movements</h1>
+    <p class="venue">AJCAI 2025</p>
+    <div class="authors">
+      <p class="author-list">
+        <span>Tianchen Guo<sup>1,2</sup></span>
+        <span>Peter Anthony Logan<sup>2</sup></span>
+        <span>Thomas Wackwitz<sup>1,2</sup></span>
+        <span>David Martin<sup>1,*</sup></span>
+      </p>
+      <p class="affiliations">
+        <span><sup>1</sup>The University of Queensland</span>
+        <span><sup>2</sup>FOLLOW ME AI</span>
+      </p>
+      <p class="corresponding"><sup>*</sup>Corresponding author</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://doi.org/10.1007/978-981-95-4972-6_19">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Paper</a>
+      <a class="btn" href="https://github.com/gtc-gh/PLNet-12">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/gtc-hf/PLNet-12"><span aria-hidden="true">🤗</span> Dataset</a>
+      <a class="btn btn-light" href="#bibtex">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zm0 0c0 4-1 6-3 7m11-7h4v4h-4zm0 0c0 4-1 6-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section class="section" id="overview">
+  <div class="container">
+    <figure class="figure teaser">
+      <img src="static/images/pipeline.webp" width="1896" height="936" alt="Dataset construction pipeline of PLNet-12. Step 1: pre-processing with bounding box detection, pose estimation, extraction and smoothing. Step 2: annotation generation for repetition counting, distance, displacement, temporal action boundaries, sub-metric scores and the physical literacy score. Step 3: annotation verification against 3D Vicon data and by computer science and sports experts.">
+      <figcaption>Dataset construction pipeline. Pose sequences are extracted from raw videos and processed by a white-box, rule-based algorithm to generate the initial annotations; temporal action boundaries are labelled manually. The annotations are verified against 3D Vicon motion capture and reviewed by a panel of sports professionals.</figcaption>
+    </figure>
+
+    <ul class="stats" aria-label="Benchmark statistics">
+      <li><b>12</b><span>fundamental movement skills</span></li>
+      <li><b>659</b><span>annotated real-life videos</span></li>
+      <li><b>6.7 h</b><span>of untrimmed video</span></li>
+      <li><b>5</b><span>zero-shot tasks</span></li>
+      <li><b>133</b><span>whole-body keypoints per frame</span></li>
+    </ul>
+
+    <div class="abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>Physical literacy, encompassing movement skills, coordination, and confidence, is a critical yet underexplored domain in both sports and computer vision. In this paper, we introduce <b>PLNet-12</b>, a novel video dataset consisting of 12 fundamental movement skills designed to support the evaluation of physical literacy through multi-task vision-language models (VLMs). Unlike existing datasets, PLNet-12 includes fine-grained annotations for temporal action detection, repetition counting, displacement and distance measurement, duration estimation, and physical literacy scoring. We focus on zero-shot evaluation using large-scale VLMs without task-specific fine-tuning to investigate their generalization ability in real-world settings. To ensure annotation quality, we employ a semi-automated, rule-based pipeline verified by motion capture data and domain experts. We benchmark several state-of-the-art VLMs under different temporal and spatial settings and reveal challenges including fine-grained temporal understanding, action confusion, and temporal hallucination. Our findings highlight critical limitations of current VLMs in structured physical tasks and suggest directions for future multi-modal reasoning research. PLNet-12 offers a lightweight yet challenging platform for advancing temporal video understanding in human movement analysis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MOVEMENTS ============================== -->
+<section class="section band" id="movements">
+  <div class="container">
+    <p class="eyebrow">Dataset</p>
+    <h2>The 12 Fundamental Movements</h2>
+    <p class="lead">Each movement comes with a clear, simple instruction and one measurement. Below, every movement is shown as its released whole-body skeleton, played around the annotated action span. The raw videos are not released.</p>
+    <div class="moves">
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/arm_span.jpg" aria-label="Skeleton animation of Arm Span">
+            <source src="static/videos/arm_span.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">39 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag distance">Distance</span>
+          <h3>Arm Span</h3>
+          <p>Extends both arms horizontally to measure the full wingspan. <b>Measured:</b> fingertip to fingertip (cm).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/broad_jump.jpg" aria-label="Skeleton animation of Broad Jump">
+            <source src="static/videos/broad_jump.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">56 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag displacement">Displacement</span>
+          <h3>Broad Jump</h3>
+          <p>Jumps forward from a standing position aiming for maximum horizontal distance. <b>Measured:</b> horizontal jump distance (cm).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/explosive_pushup.jpg" aria-label="Skeleton animation of Explosive Push Up">
+            <source src="static/videos/explosive_pushup.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">43 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag displacement">Displacement</span>
+          <h3>Explosive Push Up</h3>
+          <p>Performs a dynamic push-up that propels the body off the ground. <b>Measured:</b> vertical rise of the shoulders (cm).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/high_knee.jpg" aria-label="Skeleton animation of High Knee">
+            <source src="static/videos/high_knee.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">53 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag count">Repetition count</span>
+          <h3>High Knee</h3>
+          <p>Runs or marches in place while rapidly lifting knees toward the chest. <b>Measured:</b> number of knee raises.</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/lateral_hop.jpg" aria-label="Skeleton animation of Lateral Hop">
+            <source src="static/videos/lateral_hop.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">44 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag count">Repetition count</span>
+          <h3>Lateral Hop</h3>
+          <p>Repeatedly hops side-to-side on one or both feet to demonstrate agility. <b>Measured:</b> number of hops.</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/lunge.jpg" aria-label="Skeleton animation of Lunge">
+            <source src="static/videos/lunge.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">60 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag count">Repetition count</span>
+          <h3>Lunge</h3>
+          <p>Steps forward or backward, bending both knees to lower the body in a controlled motion. <b>Measured:</b> number of lunges.</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/plank.jpg" aria-label="Skeleton animation of Plank">
+            <source src="static/videos/plank.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">41 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag duration">Duration</span>
+          <h3>Plank</h3>
+          <p>Maintains a straight-body position, supported by forearms and toes. <b>Measured:</b> hold time (s).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/pushup.jpg" aria-label="Skeleton animation of Push Up">
+            <source src="static/videos/pushup.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">77 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag count">Repetition count</span>
+          <h3>Push Up</h3>
+          <p>Lowers and raises the body using arm strength while keeping the torso straight. <b>Measured:</b> number of push ups.</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/single_leg_stand.jpg" aria-label="Skeleton animation of Single Leg Stand">
+            <source src="static/videos/single_leg_stand.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">52 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag duration">Duration</span>
+          <h3>Single Leg Stand</h3>
+          <p>Balances steadily on one leg for a period of time. <b>Measured:</b> balance time (s).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/sit_to_reach.jpg" aria-label="Skeleton animation of Sit to Reach">
+            <source src="static/videos/sit_to_reach.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">30 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag displacement">Displacement</span>
+          <h3>Sit to Reach</h3>
+          <p>Sits with legs extended and reaches forward to assess flexibility. <b>Measured:</b> fingertip beyond the toes (cm).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/standing_reach.jpg" aria-label="Skeleton animation of Standing Reach">
+            <source src="static/videos/standing_reach.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">28 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag distance">Distance</span>
+          <h3>Standing Reach</h3>
+          <p>Stands upright and stretches one or both arms overhead to measure reach height. <b>Measured:</b> foot to fingertip (cm).</p>
+        </div>
+      </article>
+      <article class="move-card">
+        <div class="move-stage">
+          <video muted loop playsinline preload="metadata" poster="static/videos/vertical_jump.jpg" aria-label="Skeleton animation of Vertical Jump">
+            <source src="static/videos/vertical_jump.mp4" type="video/mp4">
+          </video>
+          <span class="move-count">136 videos</span>
+        </div>
+        <div class="move-body">
+          <span class="task-tag displacement">Displacement</span>
+          <h3>Vertical Jump</h3>
+          <p>Jumps vertically from a standing position to achieve maximum upward height. <b>Measured:</b> jump height (cm).</p>
+        </div>
+      </article>
+    </div>
+    <p class="legend-row">
+      <span><i class="legend-dot" style="background:#ffaa3c"></i>right body</span>
+      <span><i class="legend-dot" style="background:#3cc8e6"></i>left body</span>
+      <span><i class="legend-dot" style="background:#78dc50"></i>feet</span>
+      <span><i class="legend-dot" style="background:#3ca0ff"></i>left hand</span>
+      <span><i class="legend-dot" style="background:#ff6ec8"></i>right hand</span>
+      <span><i class="legend-dot" style="background:#e6e6e6;border:1px solid #c9d1ce"></i>face</span>
+    </p>
+    <button type="button" class="motion-pause" id="motion-toggle" aria-pressed="false">Pause animations</button>
+
+    <figure class="figure" style="margin-top:48px">
+      <img src="static/images/examples.webp" width="1418" height="567" loading="lazy" alt="Ten example frames from PLNet-12 with blurred faces: participants performing lunges, vertical jumps, an arm span, single leg stands, a broad jump, a sit to reach, push ups and a plank, indoors and outdoors.">
+      <figcaption>Example frames (faces blurred) from the paper: indoor and outdoor scenes, participants of different age groups, and some subjects wearing the Vicon motion capture system.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== BENCHMARK ============================== -->
+<section class="section" id="benchmark">
+  <div class="container">
+    <p class="eyebrow">Benchmark</p>
+    <h2>Localize, Recognize and Measure, Zero-Shot</h2>
+    <p class="lead">Every video is untrimmed and contains one movement. A vision-language model receives the video and the list of 12 classes, with no task-specific fine-tuning, and is queried for two things.</p>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>1 · Temporal action detection</h3>
+        <p>Predict the action class together with its start and end time. A prediction is correct at threshold θ if the class matches and its temporal IoU with the annotated span is at least θ; we report mAP at θ ∈ {0.3, 0.5, 0.7, 0.9}.</p>
+        <h3 style="margin-top:18px">2 · Measurement</h3>
+        <p>Answer one regression question for the movement, scored with the mean absolute error (MAE) and the Uniqueness Rate (UR) of the answers:</p>
+        <ul>
+          <li><span class="task-tag count">Repetition count</span> High Knee, Lateral Hop, Lunge, Push Up</li>
+          <li><span class="task-tag duration">Duration</span> Plank, Single Leg Stand</li>
+          <li><span class="task-tag distance">Distance</span> Arm Span, Standing Reach</li>
+          <li><span class="task-tag displacement">Displacement</span> Broad Jump, Explosive Push Up, Sit to Reach, Vertical Jump</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Compared with related datasets</h3>
+        <p>PLNet-12 records ordinary people of all age groups with hand-held mobile devices, indoors and outdoors, rather than athletes in online footage.</p>
+        <div class="table-wrap">
+          <table class="compact" aria-label="Comparison with related datasets">
+            <thead>
+              <tr><th>Dataset</th><th class="num">#Class</th><th class="num">#Video</th><th>Source</th><th class="c" title="Hand-held camera">Hand</th><th class="c" title="Diverse age groups">Ages</th><th class="c" title="Athletes">Ath.</th><th class="c" title="Non-athletes">Non-ath.</th><th class="c">Indoor</th><th class="c">Outdoor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>THUMOS14</td><td class="num">20</td><td class="num">413</td><td>online</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td></tr>
+              <tr><td>MPII Cooking</td><td class="num">65</td><td class="num">45</td><td>real</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+              <tr><td>FineGym V1.0</td><td class="num">530</td><td class="num">303</td><td>online</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td></tr>
+              <tr class="ours"><td>PLNet-12</td><td class="num">12</td><td class="num">701</td><td>real</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px;font-size:14px;color:var(--muted)">Table 2 of the paper (all 701 collected videos). The benchmark release covers the 659 videos with complete temporal annotations used in all experiments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="section band" id="results">
+  <div class="container">
+    <p class="eyebrow">Results</p>
+    <h2>Zero-Shot Benchmark Results</h2>
+    <p class="lead">Qwen2.5-VL at 2 FPS, 64·28² to 128·28² pixels per frame, with a description of every action in the prompt. Even the larger model fails on fast, short or visually similar movements, and its measurements barely depend on the video.</p>
+    <div class="seg" role="group" aria-label="Model">
+      <button type="button" data-model="7b" aria-pressed="true">Qwen2.5-VL-7B-Instruct</button>
+      <button type="button" data-model="32b" aria-pressed="false">Qwen2.5-VL-32B-Instruct-AWQ</button>
+    </div>
+      <div class="table-wrap results-wrap" data-model="7b">
+        <table class="results" aria-label="Table 3 results of Qwen2.5-VL-7B-Instruct">
+          <thead><tr><th>Action</th><th class="num">mAP@0.3</th><th class="num">mAP@0.5</th><th class="num">mAP@0.7</th><th class="num">mAP@0.9</th><th class="num">Avg.</th><th class="num">MAE</th><th class="num">UR</th></tr></thead>
+          <tbody>
+            <tr><td>Arm Span</td><td class="num hi">87.18</td><td class="num">56.41</td><td class="num">33.33</td><td class="num">10.26</td><td class="num"><b>55.90</b><span class="bar" style="width:34px"></span></td><td class="num">13.25 <small>cm</small></td><td class="num">0.13</td></tr>
+            <tr><td>Broad Jump</td><td class="num lo">7.14</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num"><b>3.57</b><span class="bar" style="width:2px"></span></td><td class="num">68.29 <small>cm</small></td><td class="num">0.09</td></tr>
+            <tr><td>Explosive Push Up</td><td class="num">13.95</td><td class="num">11.63</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num"><b>7.91</b><span class="bar" style="width:5px"></span></td><td class="num">13.14 <small>cm</small></td><td class="num">0.05</td></tr>
+            <tr><td>High Knee</td><td class="num hi">96.23</td><td class="num hi">94.34</td><td class="num hi">88.68</td><td class="num">66.04</td><td class="num"><b>88.68</b><span class="bar" style="width:53px"></span></td><td class="num">71.19 <small>reps</small></td><td class="num">0.13</td></tr>
+            <tr><td>Lateral Hop</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num"><b>0.00</b><span class="bar" style="width:0px"></span></td><td class="num">12.25 <small>reps</small></td><td class="num">0.14</td></tr>
+            <tr><td>Lunge</td><td class="num">76.67</td><td class="num">73.33</td><td class="num">71.67</td><td class="num">31.67</td><td class="num"><b>67.67</b><span class="bar" style="width:41px"></span></td><td class="num">9.08 <small>reps</small></td><td class="num">0.13</td></tr>
+            <tr><td>Plank</td><td class="num hi">95.12</td><td class="num hi">82.93</td><td class="num hi">80.49</td><td class="num">56.10</td><td class="num"><b>82.93</b><span class="bar" style="width:50px"></span></td><td class="num">51.72 <small>s</small></td><td class="num">0.27</td></tr>
+            <tr><td>Push Up</td><td class="num">53.25</td><td class="num">44.16</td><td class="num">38.96</td><td class="num">29.87</td><td class="num"><b>44.16</b><span class="bar" style="width:26px"></span></td><td class="num">9.74 <small>reps</small></td><td class="num">0.09</td></tr>
+            <tr><td>Single Leg Stand</td><td class="num">40.38</td><td class="num">34.62</td><td class="num">34.62</td><td class="num">26.92</td><td class="num"><b>36.54</b><span class="bar" style="width:22px"></span></td><td class="num">16.65 <small>s</small></td><td class="num">0.17</td></tr>
+            <tr><td>Sit to Reach</td><td class="num hi">90.00</td><td class="num">63.33</td><td class="num">26.67</td><td class="num lo">0.00</td><td class="num"><b>56.00</b><span class="bar" style="width:34px"></span></td><td class="num">14.10 <small>cm</small></td><td class="num">0.03</td></tr>
+            <tr><td>Standing Reach</td><td class="num">78.57</td><td class="num">28.57</td><td class="num">10.71</td><td class="num lo">3.57</td><td class="num"><b>41.43</b><span class="bar" style="width:25px"></span></td><td class="num">28.34 <small>cm</small></td><td class="num">0.04</td></tr>
+            <tr><td>Vertical Jump</td><td class="num">14.71</td><td class="num lo">7.35</td><td class="num lo">4.41</td><td class="num lo">1.47</td><td class="num"><b>9.41</b><span class="bar" style="width:6px"></span></td><td class="num">25.48 <small>cm</small></td><td class="num">0.01</td></tr>
+            <tr class="avg"><td>Average</td><td class="num">54.43</td><td class="num">41.39</td><td class="num">32.46</td><td class="num">18.82</td><td class="num"><b>36.78</b><span class="bar" style="width:22px"></span></td><td class="num">–</td><td class="num">0.11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap results-wrap" data-model="32b" hidden>
+        <table class="results" aria-label="Table 3 results of Qwen2.5-VL-32B-Instruct-AWQ">
+          <thead><tr><th>Action</th><th class="num">mAP@0.3</th><th class="num">mAP@0.5</th><th class="num">mAP@0.7</th><th class="num">mAP@0.9</th><th class="num">Avg.</th><th class="num">MAE</th><th class="num">UR</th></tr></thead>
+          <tbody>
+            <tr><td>Arm Span</td><td class="num hi">89.74</td><td class="num">66.67</td><td class="num">28.21</td><td class="num lo">2.56</td><td class="num"><b>56.41</b><span class="bar" style="width:34px"></span></td><td class="num">7.89 <small>cm</small></td><td class="num">0.08</td></tr>
+            <tr><td>Broad Jump</td><td class="num">46.43</td><td class="num">10.71</td><td class="num lo">0.00</td><td class="num lo">0.00</td><td class="num"><b>25.71</b><span class="bar" style="width:15px"></span></td><td class="num">70.34 <small>cm</small></td><td class="num">0.14</td></tr>
+            <tr><td>Explosive Push Up</td><td class="num">58.14</td><td class="num">41.86</td><td class="num">18.60</td><td class="num lo">6.98</td><td class="num"><b>40.00</b><span class="bar" style="width:24px"></span></td><td class="num">9.72 <small>cm</small></td><td class="num">0.07</td></tr>
+            <tr><td>High Knee</td><td class="num hi">94.34</td><td class="num hi">94.34</td><td class="num hi">88.68</td><td class="num">73.58</td><td class="num"><b>89.06</b><span class="bar" style="width:53px"></span></td><td class="num">55.51 <small>reps</small></td><td class="num">0.36</td></tr>
+            <tr><td>Lateral Hop</td><td class="num lo">4.55</td><td class="num lo">4.55</td><td class="num lo">4.55</td><td class="num lo">0.00</td><td class="num"><b>3.64</b><span class="bar" style="width:2px"></span></td><td class="num">16.52 <small>reps</small></td><td class="num">0.11</td></tr>
+            <tr><td>Lunge</td><td class="num hi">90.00</td><td class="num hi">90.00</td><td class="num hi">90.00</td><td class="num">71.67</td><td class="num"><b>86.33</b><span class="bar" style="width:52px"></span></td><td class="num">6.90 <small>reps</small></td><td class="num">0.13</td></tr>
+            <tr><td>Plank</td><td class="num hi">80.49</td><td class="num hi">80.49</td><td class="num hi">80.49</td><td class="num">63.41</td><td class="num"><b>77.07</b><span class="bar" style="width:46px"></span></td><td class="num">33.67 <small>s</small></td><td class="num">0.46</td></tr>
+            <tr><td>Push Up</td><td class="num">77.92</td><td class="num">75.32</td><td class="num">74.03</td><td class="num">53.25</td><td class="num"><b>71.69</b><span class="bar" style="width:43px"></span></td><td class="num">7.60 <small>reps</small></td><td class="num">0.14</td></tr>
+            <tr><td>Single Leg Stand</td><td class="num">44.23</td><td class="num">44.23</td><td class="num">40.38</td><td class="num">38.46</td><td class="num"><b>42.31</b><span class="bar" style="width:25px"></span></td><td class="num">10.88 <small>s</small></td><td class="num">0.44</td></tr>
+            <tr><td>Sit to Reach</td><td class="num">70.00</td><td class="num">46.67</td><td class="num">16.67</td><td class="num lo">3.33</td><td class="num"><b>43.33</b><span class="bar" style="width:26px"></span></td><td class="num">15.02 <small>cm</small></td><td class="num">0.13</td></tr>
+            <tr><td>Standing Reach</td><td class="num">50.00</td><td class="num">39.29</td><td class="num">17.86</td><td class="num">10.71</td><td class="num"><b>35.71</b><span class="bar" style="width:21px"></span></td><td class="num">42.26 <small>cm</small></td><td class="num">0.11</td></tr>
+            <tr><td>Vertical Jump</td><td class="num">30.15</td><td class="num">13.97</td><td class="num lo">5.15</td><td class="num lo">0.74</td><td class="num"><b>19.41</b><span class="bar" style="width:12px"></span></td><td class="num">13.66 <small>cm</small></td><td class="num">0.07</td></tr>
+            <tr class="avg"><td>Average</td><td class="num">61.33</td><td class="num">50.67</td><td class="num">38.72</td><td class="num">27.06</td><td class="num"><b>44.45</b><span class="bar" style="width:27px"></span></td><td class="num">–</td><td class="num">0.19</td></tr>
+          </tbody>
+        </table>
+      </div>
+    <p class="table-note">mAP in %. Avg. per action averages θ ∈ {0.1, 0.3, 0.5, 0.7, 0.9}; the Average row averages each column over the 12 actions. MAE in the unit of the action; UR = distinct answers / videos (the annotations reach 0.46–1.00).</p>
+
+    <h3 class="subhead">Ablation: prompt, frame rate and resolution</h3>
+    <p class="lead" style="margin-bottom:22px">Qwen2.5-VL-7B on the 9 actions with short videos (all except High Knee, Plank and Push Up).</p>
+    <div class="table-wrap results-wrap">
+      <table class="results" aria-label="Ablation of prompt, frame rate and resolution">
+        <thead><tr><th>Action descriptions</th><th class="num">FPS</th><th class="num">Min pixels</th><th class="num">Max pixels</th><th class="num">mAP@0.3</th><th class="num">mAP@0.5</th><th class="num">mAP@0.7</th><th class="num">mAP@0.9</th><th class="num">Avg.</th><th class="num">UR</th></tr></thead>
+        <tbody>
+          <tr><td>✗</td><td class="num">2</td><td class="num">64·28²</td><td class="num">128·28²</td><td class="num">36.95</td><td class="num">23.73</td><td class="num">16.56</td><td class="num">9.33</td><td class="num"><b>21.64</b></td><td class="num">0.08</td></tr>
+          <tr><td>✓</td><td class="num">2</td><td class="num">64·28²</td><td class="num">128·28²</td><td class="num">45.40</td><td class="num">30.58</td><td class="num">20.16</td><td class="num">8.21</td><td class="num"><b>26.09</b></td><td class="num">0.08</td></tr>
+          <tr><td>✓</td><td class="num">2</td><td class="num">128·28²</td><td class="num">256·28²</td><td class="num">45.39</td><td class="num">28.10</td><td class="num">21.69</td><td class="num">13.25</td><td class="num"><b>27.11</b></td><td class="num">0.08</td></tr>
+          <tr><td>✓</td><td class="num">4</td><td class="num">64·28²</td><td class="num">128·28²</td><td class="num">46.00</td><td class="num">30.42</td><td class="num">20.02</td><td class="num">10.19</td><td class="num"><b>26.66</b></td><td class="num">0.09</td></tr>
+          <tr><td>✓</td><td class="num">8</td><td class="num">64·28²</td><td class="num">128·28²</td><td class="num hi">53.02</td><td class="num hi">36.48</td><td class="num hi">26.05</td><td class="num hi">13.23</td><td class="num hi"><b>32.20</b></td><td class="num">0.09</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">More frames help far more than more pixels: 8 FPS adds 6.1 points of Avg. mAP, doubling the resolution adds 1.0.</p>
+  </div>
+</section>
+
+<!-- ============================== FINDINGS ============================== -->
+<section class="section" id="findings">
+  <div class="container">
+    <p class="eyebrow">Findings</p>
+    <h2>What We Learned</h2>
+    <p class="lead">Basic daily exercises turn out to be hard for state-of-the-art VLMs once they have to be localized precisely and measured.</p>
+    <div class="cards">
+      <div class="card"><span class="card-no">Finding 1</span><p class="big">0.00% <small>Lateral Hop, 7B</small></p><h3>Action confusion</h3><p>Visually similar movements are mixed up: Lateral Hop is frequently classified as High Knee or as unrelated actions, by both models.</p></div>
+      <div class="card"><span class="card-no">Finding 2</span><p class="big">7.14% <small>Broad Jump mAP@0.3, 7B</small></p><h3>Fine-grained timing</h3><p>Short, fast movements defined by take-off and landing (jumps, explosive push ups) are localized poorly: spatial and temporal cues are not integrated.</p></div>
+      <div class="card"><span class="card-no">Finding 3</span><p class="big">UR 0.11 <small>vs. 0.46–1.00</small></p><h3>Temporal hallucination</h3><p>Models give nearly identical answers to different videos, e.g. repetition counts that are multiples of 5 or 10, relying on priors instead of the visual evidence.</p></div>
+      <div class="card"><span class="card-no">Finding 4</span><p class="big">+4.45 <small>Avg. mAP</small></p><h3>Prompts matter</h3><p>A one-sentence description of each action raises the average mAP from 21.64% to 26.09%, mainly by reducing wrong labels.</p></div>
+      <div class="card"><span class="card-no">Finding 5</span><p class="big">32.20 <small>at 8 FPS vs. 26.09</small></p><h3>Frames over pixels</h3><p>Sampling more frames helps much more than raising the spatial resolution: subtle motion is only visible with dense temporal sampling.</p></div>
+      <div class="card"><span class="card-no">Finding 6</span><p class="big">44.45 <small>32B vs. 36.78 (7B)</small></p><h3>Scale is not enough</h3><p>The 32B model localizes better, but measurement errors and hallucinated answers persist: models fail to reason about displacement, counts and durations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section class="section band" id="bibtex">
+  <div class="container narrow">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button type="button" class="copy" id="copy-bibtex">Copy</button>
+<pre id="bibtex-text">@inproceedings{guo2025plnet,
+  title     = {{PLNet-12}: A Vision-Language Benchmark for Zero-Shot Physical Literacy Analysis Across 12 Fundamental Movements},
+  author    = {Guo, Tianchen and Logan, Peter Anthony and Wackwitz, Thomas and Martin, David},
+  booktitle = {Australasian Joint Conference on Artificial Intelligence},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {16371},
+  pages     = {242--254},
+  year      = {2025},
+  publisher = {Springer},
+  doi       = {10.1007/978-981-95-4972-6_19}
+}</pre>
+    </div>
+
+    <h2 class="ack-title" id="acknowledgements">Acknowledgements</h2>
+    <p class="ack">This research is supported by the Advanced Queensland Industry Research Project. We thank all anonymous reviewers and ACs for their constructive suggestions. The skeletons are extracted with
+      <a href="https://github.com/IDEA-Research/DWPose">DWPose</a> through our
+      <a href="https://github.com/gtc-gh/DWPose-Video-Batch-Inference">batched video inference tool</a>.</p>
+
+    <h2 class="ack-title" id="license">License</h2>
+    <p class="ack">The code is released under the <a href="https://github.com/gtc-gh/PLNet-12/blob/master/LICENSE">Apache License 2.0</a>.
+      The PLNet-12 annotations, skeletons and archived predictions are released under
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> and must be used for non-commercial research only.
+      PLNet-12 must not be used to identify, re-identify or profile individuals, or for surveillance.
+      The figures on this page are taken from the paper.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>PLNet-12 · AJCAI 2025</span>
+    <a href="https://doi.org/10.1007/978-981-95-4972-6_19">Paper on Springer</a>
+    <a href="https://github.com/gtc-gh/PLNet-12">Code on GitHub</a>
+    <a href="https://huggingface.co/datasets/gtc-hf/PLNet-12">Data on Hugging Face</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <!-- Visitor globe (MapMyVisitors), with its own counter for PLNet-12.
+       TODO: once https://gtc-gh.github.io/PLNet-12/ is live, generate a globe widget for that URL on mapmyvisitors.com
+       and paste its <script ... id="mmvst_globe" ...> tag inside the div below. -->
+  <div class="footer-globe">
+  </div>
+</footer>
+
+<script src="static/js/main.js?v=20261201g"></script>
+</body>
+</html>
