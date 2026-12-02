@@ -348,7 +348,7 @@ table.results th { white-space: normal; vertical-align: bottom; }
 .ack { color: var(--ink-soft); margin: 0; }
 .footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
-.footer-globe { width: 180px; margin: 20px auto 0; }
+.footer-visitors { width: 300px; max-width: 100%; margin: 20px auto 0; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1000px) {

@@ -267,4 +267,4 @@ table.results td.lo { color: var(--bad); }
 table.compact { font-size: 13.5px; }
 table.compact th, table.compact td { padding: 7px 8px; }
 table.compact th { font-size: 12.5px; }
-.footer-globe { width: 180px; margin: 20px auto 0; }
+.footer-visitors { width: 300px; max-width: 100%; margin: 20px auto 0; }
