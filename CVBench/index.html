@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVBench: Cross-View Human Understanding</title>
+  <meta name="description" content="CVBench: 3,000 questions across 12 spatial and temporal tasks that cannot be answered from any single camera view. CVPR 2026.">
+  <meta property="og:title" content="Beyond Single-View Sufficiency: CVBench for Cross-View Human Understanding">
+  <meta property="og:description" content="3,000 questions, 12 spatial and temporal tasks, 4 synchronized views per question. CVPR 2026.">
+  <meta property="og:image" content="static/images/og_teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=20261215c">
+</head>
+<body>
+
+<!-- Shown only when the stylesheet cannot be loaded (e.g. the file is opened in a viewer that does not load linked files). -->
+<div class="file-warning" style="margin:0;padding:12px 16px;background:#fff4d6;border-bottom:1px solid #e0b84f;font:15px/1.5 sans-serif;color:#5c4400">
+  This page needs to be served over HTTP to load its images and styles. Run
+  <code>python3 -m http.server 8000</code> in the root of the site repository and open <code>http://localhost:8000/CVBench/</code>,
+  or view it on GitHub Pages.
+</div>
+
+<!-- ============================== NAV ============================== -->
+<nav class="topnav" aria-label="Sections">
+  <div class="container topnav-inner">
+    <a class="topnav-brand" href="#top">CVBench</a>
+    <div class="topnav-links">
+      <a href="#overview">Overview</a>
+      <a href="#demo">Demo</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a>
+      <a href="#findings">Findings</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="container">
+    <h1 class="title">Beyond Single-View Sufficiency: CVBench for Cross-View Human Understanding</h1>
+    <p class="venue">CVPR 2026</p>
+    <div class="authors">
+      <p class="author-list">
+        <span>Tianchen Guo<sup>1,3</sup></span>
+        <span>Chen Liu<sup>1</sup></span>
+        <span>Xin Yu<sup>2,3,*</sup></span>
+      </p>
+      <p class="affiliations">
+        <span><sup>1</sup>The University of Queensland</span>
+        <span><sup>2</sup>Australian Institute for Machine Learning, Adelaide University</span>
+        <span><sup>3</sup>Follow Me AI Pty LTD</span>
+      </p>
+      <p class="corresponding"><sup>*</sup>Corresponding author</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Paper</a>
+      <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2026/supplemental/Guo_Beyond_Single-View_Sufficiency_CVPR_2026_supplemental.pdf">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        Supplementary</a>
+      <a class="btn" href="https://github.com/gtc-gh/CVBench">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/gtc-hf/CVBench"><span aria-hidden="true">🤗</span> Dataset</a>
+      <a class="btn btn-light" href="#bibtex">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zm0 0c0 4-1 6-3 7m11-7h4v4h-4zm0 0c0 4-1 6-3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="abstract first" id="abstract">
+      <h2>Abstract</h2>
+      <p>Human perception of social environments is inherently a multi-view synthesis problem, requiring the integration of complementary and often occluded information across space and time. However, existing benchmarks for Multimodal Large Language Models (MLLMs) are overwhelmingly predicated on a “sufficient-view” assumption, rewarding single-view pattern recognition while failing to evaluate cross-view fusion. To address this critical gap, we introduce <b>CVBench</b>, a large-scale, multi-task benchmark for cross-view human understanding. CVBench comprises 3,000 challenging questions across 12 spatial and temporal tasks, where every item is designed with <i>verifiable single-view insufficiency</i>, mandating that models synthesize disparate evidence to resolve ambiguities. Our comprehensive evaluation of state-of-the-art open and closed-source MLLMs reveals a substantial performance gap, with the best models falling nearly 50 points behind human performance. We identify a systemic failure mechanism across all models: a dominant “Single-View Bias”, whereby models ignore conflicting evidence and default to the most confident but incorrect single-view prediction. This demonstrates that current MLLMs lack the fundamental mechanisms for geometric grounding, identity persistence, and true spatio-temporal fusion. CVBench provides a rigorous diagnostic framework to catalyze the development of next-generation, cross-view–aware architectures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DEMO ============================== -->
+<section class="section band" id="demo">
+  <div class="container">
+    <p class="eyebrow">Interactive demo</p>
+    <h2>Can You Fuse the Four Views?</h2>
+    <p class="lead">One benchmark question for each of the 12 tasks. Look across the synchronized views (and, for temporal tasks, step through the clips), then pick an answer to see whether it is&nbsp;correct.</p>
+
+    <div class="case-tabs" role="tablist" aria-label="Example questions" id="demo-tabs"></div>
+
+    <div class="demo views-wide">
+      <div class="demo-viewer">
+        <div class="view-grid" id="demo-grid">
+          <button type="button" class="view-cell" data-view="1" aria-label="Enlarge view 1"><img src="" alt=""><span class="frame-badge">View 1</span></button>
+          <button type="button" class="view-cell" data-view="2" aria-label="Enlarge view 2"><img src="" alt=""><span class="frame-badge">View 2</span></button>
+          <button type="button" class="view-cell" data-view="3" aria-label="Enlarge view 3"><img src="" alt=""><span class="frame-badge">View 3</span></button>
+          <button type="button" class="view-cell" data-view="4" aria-label="Enlarge view 4"><img src="" alt=""><span class="frame-badge">View 4</span></button>
+        </div>
+        <div class="player" id="demo-player" hidden>
+          <button type="button" class="player-btn" id="frame-prev" aria-label="Previous frame">◀</button>
+          <button type="button" class="player-btn play" id="frame-play" aria-pressed="false">▶ Play</button>
+          <button type="button" class="player-btn" id="frame-next" aria-label="Next frame">▶</button>
+          <input type="range" id="frame-slider" min="1" max="8" value="1" aria-label="Frame">
+          <span class="frame-label" id="frame-label"></span>
+        </div>
+        <div class="viewer-bar">
+          <label class="switch" id="som-switch"><input type="checkbox" id="som-toggle" checked> Show Set-of-Mark labels</label>
+          <span>Click a view to enlarge it.</span>
+        </div>
+      </div>
+
+      <div class="demo-panel">
+        <div class="chip-row" id="demo-chips"></div>
+        <p class="question" id="demo-question"></p>
+        <div class="options" id="demo-options" role="group" aria-label="Answer options"></div>
+        <div class="result" id="demo-result" aria-live="polite" hidden></div>
+        <button class="reset" id="demo-reset" type="button">↺ Try this question again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BENCHMARK ============================== -->
+<section class="section" id="benchmark">
+  <div class="container">
+    <p class="eyebrow">Benchmark</p>
+    <h2>The CVBench Benchmark</h2>
+    <p class="lead">Every question is ambiguous or unanswerable from any single camera and becomes answerable only when evidence from several synchronized views, and for temporal tasks several time steps, is&nbsp;combined.</p>
+    <figure class="figure">
+      <button type="button" class="case-zoom" data-label="CVBench construction pipeline">
+        <img src="static/images/pipeline.webp" width="2200" height="1057" loading="lazy" alt="Construction pipeline: database construction from diverse multi-view sources, image selection with verification of single-view insufficiency and cross-view resolvability, QA generation for 12 tasks, and three-stage quality control.">
+      </button>
+    </figure>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Twelve tasks</h3>
+        <div class="table-wrap">
+          <table class="tasks">
+            <thead><tr><th>Category</th><th>Granularity</th><th>Task</th><th class="num"># QA</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="6" class="cat">Spatial</td><td rowspan="3">Coarse</td><td>Distinct Human Counting</td><td class="num">252</td></tr>
+              <tr><td>Identity Association</td><td class="num">261</td></tr>
+              <tr><td>Contact Recognition</td><td class="num">240</td></tr>
+              <tr><td rowspan="3">Fine</td><td>Body-Part Occlusion</td><td class="num">255</td></tr>
+              <tr><td>Body-Part Contact</td><td class="num">270</td></tr>
+              <tr><td>Action Counting</td><td class="num">230</td></tr>
+              <tr><td rowspan="6" class="cat">Temporal</td><td rowspan="3">Coarse</td><td>Trajectory Summarization</td><td class="num">245</td></tr>
+              <tr><td>Repetition Counting</td><td class="num">250</td></tr>
+              <tr><td>Motion Recognition</td><td class="num">240</td></tr>
+              <tr><td rowspan="3">Fine</td><td>Body-Part Repetition Counting</td><td class="num">252</td></tr>
+              <tr><td>Body-Part Action Order</td><td class="num">250</td></tr>
+              <tr><td>Body-Part Contact Recognition</td><td class="num">255</td></tr>
+              <tr class="total"><td colspan="3">Total</td><td class="num">3,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Sources &amp; data</h3>
+        <dl class="settings">
+          <dt>Sources</dt>
+          <dd>Ego-Exo4D, M3GYM, Wildtrack, MultiHuman, Human-M3, MvMHAT, MultiviewX and EgoHumans.</dd>
+          <dt>Data</dt>
+          <dd>Annotations and images are on <a href="https://huggingface.co/datasets/gtc-hf/CVBench">Hugging Face</a>, except Ego-Exo4D: its images are built from the official Ego-Exo4D videos with the script in the <a href="https://github.com/gtc-gh/CVBench">code repository</a>.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="section band" id="results">
+  <div class="container">
+    <p class="eyebrow">Results</p>
+    <h2>Main Results</h2>
+    <div class="result-tabs" role="tablist" aria-label="Result tables" data-tabs>
+      <button type="button" class="demo-tab" role="tab" aria-selected="true" aria-controls="res-spatial">Spatial tasks</button>
+      <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="res-temporal">Temporal tasks</button>
+    </div>
+
+    <div class="table-wrap results-wrap wide" id="res-spatial" role="tabpanel">
+      <table class="results">
+        <thead>
+          <tr class="span"><th rowspan="2">Model</th><th colspan="3" class="sep">Coarse-grained spatial</th><th colspan="3" class="sep">Fine-grained spatial</th><th colspan="3" class="sep">Average</th></tr>
+          <tr><th class="num sep">Counting</th><th class="num">Identity</th><th class="num">Contact</th><th class="num sep">Occlusion</th><th class="num">B-Part Contact</th><th class="num">Action Count</th><th class="num sep">Coarse</th><th class="num">Fine</th><th class="num">All</th></tr>
+        </thead>
+        <tbody>
+            <tr class="group"><td colspan="10"><span>Open-source MLLMs</span></td></tr>
+            <tr><td>DeepSeek-VL2-Small</td><td class="num sep">28.5</td><td class="num">33.8</td><td class="num">28.7</td><td class="num sep">26.6</td><td class="num">23.0</td><td class="num">25.1</td><td class="num sep">30.3</td><td class="num">24.9</td><td class="num all">27.6</td></tr>
+            <tr><td>Qwen2.5-VL-7B</td><td class="num sep">28.4</td><td class="num">33.1</td><td class="num">28.3</td><td class="num sep">25.1</td><td class="num">23.4</td><td class="num">24.8</td><td class="num sep">29.9</td><td class="num">24.4</td><td class="num all">27.2</td></tr>
+            <tr><td>LLaVA-OneVision-7B</td><td class="num sep">29.8</td><td class="num">34.0</td><td class="num">28.1</td><td class="num sep">24.2</td><td class="num">22.9</td><td class="num">25.3</td><td class="num sep">30.6</td><td class="num">24.1</td><td class="num all">27.4</td></tr>
+            <tr><td>InternVL2.5-26B</td><td class="num sep">34.0</td><td class="num">37.8</td><td class="num">34.5</td><td class="num sep">28.1</td><td class="num">26.7</td><td class="num">27.9</td><td class="num sep">35.4</td><td class="num">27.6</td><td class="num all">31.5</td></tr>
+            <tr><td>Qwen2.5-VL-72B</td><td class="num sep">35.8</td><td class="num">39.7</td><td class="num">34.8</td><td class="num sep">30.0</td><td class="num">28.1</td><td class="num">31.2</td><td class="num sep">36.8</td><td class="num">29.8</td><td class="num all">33.3</td></tr>
+            <tr><td>LLaVA-OneVision-72B</td><td class="num sep">36.7</td><td class="num">39.2</td><td class="num"><b>36.1</b></td><td class="num sep">29.5</td><td class="num"><b>29.3</b></td><td class="num">29.1</td><td class="num sep">37.3</td><td class="num">29.3</td><td class="num all">33.3</td></tr>
+            <tr><td>InternVL3-78B</td><td class="num sep"><b>38.2</b></td><td class="num"><b>41.5</b></td><td class="num">35.8</td><td class="num sep"><b>31.1</b></td><td class="num">30.1</td><td class="num"><b>32.0</b></td><td class="num sep"><b>38.5</b></td><td class="num"><b>31.1</b></td><td class="num all"><b>34.8</b></td></tr>
+            <tr class="group"><td colspan="10"><span>Closed-source MLLMs</span></td></tr>
+            <tr><td>Gemini-2.5-Flash</td><td class="num sep">39.8</td><td class="num">40.1</td><td class="num">41.7</td><td class="num sep">34.9</td><td class="num">32.5</td><td class="num">33.4</td><td class="num sep">40.5</td><td class="num">33.6</td><td class="num all">37.1</td></tr>
+            <tr><td>GPT-5</td><td class="num sep">40.5</td><td class="num"><b>41.0</b></td><td class="num"><b>42.2</b></td><td class="num sep">37.0</td><td class="num"><b>35.5</b></td><td class="num">34.1</td><td class="num sep">41.2</td><td class="num">35.5</td><td class="num all">38.4</td></tr>
+            <tr><td>Gemini-2.5-Pro</td><td class="num sep"><b>41.6</b></td><td class="num">39.8</td><td class="num">41.4</td><td class="num sep"><b>38.8</b></td><td class="num">35.4</td><td class="num"><b>34.7</b></td><td class="num sep"><b>40.9</b></td><td class="num"><b>36.3</b></td><td class="num all"><b>38.6</b></td></tr>
+            <tr class="group"><td colspan="10"><span>Baselines</span></td></tr>
+            <tr class="human"><td>Human</td><td class="num sep">96.3</td><td class="num">98.1</td><td class="num">95.7</td><td class="num sep">92.4</td><td class="num">90.5</td><td class="num">93.3</td><td class="num sep">96.7</td><td class="num">92.1</td><td class="num all">94.4</td></tr>
+            <tr class="ref"><td>Random</td><td class="num sep">20.2</td><td class="num">19.9</td><td class="num">20.1</td><td class="num sep">19.7</td><td class="num">20.3</td><td class="num">19.8</td><td class="num sep">20.1</td><td class="num">19.9</td><td class="num all">20.0</td></tr>
+            <tr class="ref"><td>Blind (text only)</td><td class="num sep">5.6</td><td class="num">16.1</td><td class="num">25.4</td><td class="num sep">22.0</td><td class="num">25.5</td><td class="num">11.3</td><td class="num sep">17.4</td><td class="num">19.6</td><td class="num all">18.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap results-wrap wide" id="res-temporal" role="tabpanel" hidden>
+      <table class="results">
+        <thead>
+          <tr class="span"><th rowspan="2">Model</th><th colspan="3" class="sep">Coarse-grained temporal</th><th colspan="3" class="sep">Fine-grained temporal</th><th colspan="3" class="sep">Average</th></tr>
+          <tr><th class="num sep">Trajectory</th><th class="num">Rep-Count</th><th class="num">Motion</th><th class="num sep">B-Part R-Count</th><th class="num">B-Part Order</th><th class="num">B-Part Contact</th><th class="num sep">Coarse</th><th class="num">Fine</th><th class="num">All</th></tr>
+        </thead>
+        <tbody>
+            <tr class="group"><td colspan="10"><span>Open-source MLLMs</span></td></tr>
+            <tr><td>DeepSeek-VL2-Small</td><td class="num sep">22.8</td><td class="num">28.1</td><td class="num">33.1</td><td class="num sep">23.1</td><td class="num">22.5</td><td class="num">21.9</td><td class="num sep">28.0</td><td class="num">22.5</td><td class="num all">25.2</td></tr>
+            <tr><td>Qwen2.5-VL-7B</td><td class="num sep">22.4</td><td class="num">28.9</td><td class="num">34.5</td><td class="num sep">24.0</td><td class="num">23.1</td><td class="num">23.3</td><td class="num sep">28.6</td><td class="num">23.5</td><td class="num all">26.0</td></tr>
+            <tr><td>LLaVA-OneVision-7B</td><td class="num sep">22.5</td><td class="num">28.0</td><td class="num">32.2</td><td class="num sep">23.8</td><td class="num">23.5</td><td class="num">22.7</td><td class="num sep">27.6</td><td class="num">23.3</td><td class="num all">25.4</td></tr>
+            <tr><td>InternVL2.5-26B</td><td class="num sep">27.9</td><td class="num">32.4</td><td class="num">37.1</td><td class="num sep">27.7</td><td class="num">26.9</td><td class="num">26.1</td><td class="num sep">32.5</td><td class="num">26.9</td><td class="num all">29.7</td></tr>
+            <tr><td>Qwen2.5-VL-72B</td><td class="num sep">30.4</td><td class="num">34.0</td><td class="num"><b>40.9</b></td><td class="num sep">30.0</td><td class="num"><b>30.5</b></td><td class="num"><b>29.1</b></td><td class="num sep">35.1</td><td class="num">29.9</td><td class="num all">32.5</td></tr>
+            <tr><td>LLaVA-OneVision-72B</td><td class="num sep">29.5</td><td class="num"><b>35.8</b></td><td class="num">38.8</td><td class="num sep">31.3</td><td class="num">28.9</td><td class="num">27.9</td><td class="num sep">34.7</td><td class="num">29.4</td><td class="num all">32.0</td></tr>
+            <tr><td>InternVL3-78B</td><td class="num sep"><b>30.8</b></td><td class="num">35.3</td><td class="num">39.8</td><td class="num sep"><b>32.2</b></td><td class="num">29.8</td><td class="num">28.9</td><td class="num sep"><b>35.3</b></td><td class="num"><b>30.3</b></td><td class="num all"><b>32.8</b></td></tr>
+            <tr class="group"><td colspan="10"><span>Closed-source MLLMs</span></td></tr>
+            <tr><td>Gemini-2.5-Flash</td><td class="num sep">28.4</td><td class="num">36.3</td><td class="num">38.5</td><td class="num sep">32.8</td><td class="num">29.1</td><td class="num"><b>34.2</b></td><td class="num sep">34.4</td><td class="num">32.0</td><td class="num all">33.2</td></tr>
+            <tr><td>GPT-5</td><td class="num sep"><b>31.1</b></td><td class="num">35.9</td><td class="num"><b>39.8</b></td><td class="num sep">30.9</td><td class="num"><b>32.6</b></td><td class="num">32.0</td><td class="num sep">35.6</td><td class="num">31.8</td><td class="num all">33.7</td></tr>
+            <tr><td>Gemini-2.5-Pro</td><td class="num sep">30.9</td><td class="num"><b>37.4</b></td><td class="num">39.1</td><td class="num sep"><b>35.7</b></td><td class="num">31.9</td><td class="num">34.0</td><td class="num sep"><b>35.8</b></td><td class="num"><b>33.9</b></td><td class="num all"><b>34.9</b></td></tr>
+            <tr class="group"><td colspan="10"><span>Baselines</span></td></tr>
+            <tr class="human"><td>Human</td><td class="num sep">93.7</td><td class="num">96.1</td><td class="num">97.2</td><td class="num sep">91.8</td><td class="num">90.3</td><td class="num">92.0</td><td class="num sep">95.7</td><td class="num">91.4</td><td class="num all">93.5</td></tr>
+            <tr class="ref"><td>Random</td><td class="num sep">19.8</td><td class="num">20.3</td><td class="num">19.9</td><td class="num sep">20.2</td><td class="num">20.2</td><td class="num">19.7</td><td class="num sep">20.0</td><td class="num">20.0</td><td class="num all">20.0</td></tr>
+            <tr class="ref"><td>Blind (text only)</td><td class="num sep">25.3</td><td class="num">19.1</td><td class="num">16.8</td><td class="num sep">21.0</td><td class="num">24.6</td><td class="num">21.1</td><td class="num sep">20.4</td><td class="num">22.2</td><td class="num all">21.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Results reported in the paper. “Blind” answers the questions without images. Parts of the benchmark were adjusted for release and&nbsp;reproducibility.</p>
+  </div>
+</section>
+
+<!-- ============================== FINDINGS ============================== -->
+<section class="section" id="findings">
+  <div class="container">
+    <p class="eyebrow">Findings</p>
+    <h2>Key Findings</h2>
+    <div class="cards four">
+      <article class="card">
+        <p class="big">34.8 <small>vs.</small> 38.6</p>
+        <h3>Closed-source models lead</h3>
+        <p>Every closed-source model beats the best open-source model, InternVL3-78B, on both spatial and temporal tasks.</p>
+      </article>
+      <article class="card">
+        <p class="big">34.8 → 32.8</p>
+        <h3>Temporal is harder</h3>
+        <p>Every model scores lower on temporal tasks (here InternVL3-78B); trajectory summarization is among the hardest.</p>
+      </article>
+      <article class="card">
+        <p class="big">41.2 → 35.5</p>
+        <h3>Fine-grained is a bottleneck</h3>
+        <p>GPT-5 drops from coarse to fine-grained spatial tasks, which need body-part level geometry.</p>
+      </article>
+      <article class="card">
+        <p class="big">&gt; 40%</p>
+        <h3>Single-view bias</h3>
+        <p>The main failure mode: models follow the most confident single view instead of letting a clear view veto an ambiguous one.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section class="section band" id="bibtex">
+  <div class="container narrow">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button type="button" class="copy" id="copy-bibtex">Copy</button>
+<pre id="bibtex-text">@inproceedings{guo2026beyond,
+  title={Beyond single-view sufficiency: Cvbench for cross-view human understanding},
+  author={Guo, Tianchen and Liu, Chen and Yu, Xin},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages={7154--7164},
+  year={2026}
+}</pre>
+    </div>
+
+    <h2 class="ack-title" id="acknowledgements">Acknowledgements</h2>
+    <p class="ack">CVBench is built on
+      <a href="https://ego-exo4d-data.org/">Ego-Exo4D</a>,
+      <a href="https://finalyou.github.io/M3GYM/">M3GYM</a>,
+      <a href="https://www.epfl.ch/labs/cvlab/data/data-wildtrack/">Wildtrack</a>,
+      <a href="https://github.com/y-zheng18/MultiHuman-Dataset">MultiHuman</a>,
+      <a href="https://github.com/soullessrobot/Human-M3-Dataset">Human-M3</a>,
+      <a href="https://github.com/realgump/MvMHAT">MvMHAT</a>,
+      <a href="https://github.com/hou-yz/MultiviewX">MultiviewX</a> and
+      <a href="https://rawalkhirodkar.github.io/egohumans/">EgoHumans</a>;
+      we thank their authors for making the data available.
+      This research is funded in part by the ARC Discovery grant DP220100800, the ARC DECRA grant DE230100477, the Advance Queensland Industry Research Projects (AQIRP) and Follow Me AI Pty LTD.</p>
+
+    <h2 class="ack-title" id="license">License</h2>
+    <p class="ack">Code: <a href="https://github.com/gtc-gh/CVBench/blob/main/LICENSE">Apache 2.0</a>.
+      Annotations and metadata: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, non-commercial use only.
+      The images in the release, the demo and the figure above come from the source datasets and remain subject to their original licenses and terms of use;
+      the MultiviewX images are adapted from <a href="https://github.com/hou-yz/MultiviewX">MultiviewX</a> (Hou, Zheng and Gould, ECCV 2020) under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized, Set-of-Mark labels added).
+      Ego-Exo4D images are not part of the data release; the two Ego-Exo4D examples in the demo are shown for illustration&nbsp;only.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>CVBench · CVPR 2026</span>
+    <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.html">Paper</a>
+    <a href="https://github.com/gtc-gh/CVBench">Code</a>
+    <a href="https://huggingface.co/datasets/gtc-hf/CVBench">Data</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <!-- Visitor globe (MapMyVisitors). The widget inserts itself right after this script.
+       Loaded async so a slow or offline service never delays the page; the box simply stays empty if it fails. -->
+  <div class="footer-globe">
+    <script type="text/javascript" id="mmvst_globe" async src="https://mapmyvisitors.com/globe.js?d=2R7TjB4ug0WTTb0xqNjB-U59kBZoKimGuUWFHzoOYQA"></script>
+  </div>
+</footer>
+
+<!-- Full-resolution viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <img id="lightbox-image" src="" alt="" draggable="false">
+  </div>
+  <div class="lightbox-bar">
+    <span class="lightbox-nav">
+      <button type="button" class="lightbox-move" data-move="prev" aria-keyshortcuts="ArrowLeft">← Previous view</button>
+      <span class="lightbox-label" id="lightbox-label"></span>
+      <button type="button" class="lightbox-move" data-move="next" aria-keyshortcuts="ArrowRight">Next view →</button>
+      <button type="button" class="lightbox-frame" data-frame="prev" aria-keyshortcuts="ArrowUp">↑ Frame</button>
+      <button type="button" class="lightbox-frame" data-frame="next" aria-keyshortcuts="ArrowDown">↓ Frame</button>
+    </span>
+    <span class="lightbox-zoom">
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <span class="lightbox-scale" id="lightbox-scale" aria-live="polite">100%</span>
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="fit">Fit</button>
+    </span>
+  </div>
+  <p class="lightbox-hint" id="lightbox-hint"></p>
+</div>
+
+<script src="static/js/demo_data.js?v=20261215c"></script>
+<script src="static/js/main.js?v=20261215c"></script>
+</body>
+</html>
