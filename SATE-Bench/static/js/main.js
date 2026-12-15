@@ -375,6 +375,7 @@
     resetBtn.addEventListener("click", reset);
     document.addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || !demoInView() || !lightbox.hidden) return;
+      if (e.target instanceof HTMLMediaElement) return;  // the arrow keys seek in the presentation video
       if (e.key === "ArrowLeft") { move("X"); e.preventDefault(); }
       if (e.key === "ArrowRight") { move("Y"); e.preventDefault(); }
     });

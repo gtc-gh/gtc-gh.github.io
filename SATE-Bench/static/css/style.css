@@ -124,6 +124,15 @@ h3 { font-size: 18px; margin: 0 0 12px; }
 .abstract { max-width: 860px; margin: 64px auto 0; }
 .abstract p { text-align: justify; hyphens: auto; color: var(--ink-soft); margin: 0; }
 
+/* ---------------- Video and poster ---------------- */
+#video { padding-top: 0; }   /* continues the white overview block */
+.talk video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: var(--radius); background: #0f1320; box-shadow: var(--shadow);
+}
+.poster { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.poster .case-zoom img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+
 /* ---------------- Demo ---------------- */
 .demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 22px; max-width: 980px; }
 .demo-tab {

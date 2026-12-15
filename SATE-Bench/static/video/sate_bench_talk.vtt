@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.153
+Can multimodal language models understand
+
+00:00:03.153 --> 00:00:06.305
+people in a scene by
+actively looking around?
+
+00:00:06.305 --> 00:00:12.671
+This is Humans in Space, our WACV 2027
+paper, which introduces SATE-Bench.
+
+00:00:13.121 --> 00:00:17.376
+Spatial reasoning in multimodal
+models is usually tested passively:
+
+00:00:17.376 --> 00:00:21.599
+the model is handed a fixed set
+of views, and simply answers.
+
+00:00:21.599 --> 00:00:24.202
+But real human-centric scenes are crowded.
+
+00:00:24.202 --> 00:00:29.025
+People and objects block each other,
+so the key evidence is often hidden.
+
+00:00:29.025 --> 00:00:33.748
+A passive test lets the model guess,
+instead of noticing what it cannot see.
+
+00:00:33.748 --> 00:00:38.451
+So we ask: do these models know when to
+explore, and when they have seen enough?
+
+00:00:38.901 --> 00:00:42.911
+SATE-Bench evaluates models in two
+settings. In the Active setting,
+
+00:00:42.911 --> 00:00:47.222
+the model starts from a single view
+where the evidence is occluded.
+
+00:00:47.222 --> 00:00:52.770
+At each turn, it either answers, or moves
+to the adjacent view on its left or right.
+
+00:00:52.770 --> 00:00:55.061
+It keeps exploring, for up to eight views,
+
+00:00:55.061 --> 00:00:58.070
+until it decides it has
+seen enough to answer.
+
+00:00:58.420 --> 00:01:02.831
+In the Passive setting, it receives
+a bag of views that already contains
+
+00:01:02.831 --> 00:01:07.346
+all the evidence. This separates
+multi-view fusion from exploration.
+
+00:01:07.346 --> 00:01:10.015
+Besides accuracy, we report the active rate,
+
+00:01:10.015 --> 00:01:14.033
+the number of views observed,
+and a step-penalized reward.
+
+00:01:14.483 --> 00:01:19.311
+The benchmark has 316 real-world
+scenes from ten multi-view datasets,
+
+00:01:19.311 --> 00:01:23.429
+with four to eight synchronized
+views around each scene,
+
+00:01:23.429 --> 00:01:26.187
+and 2,525 human-written questions,
+
+00:01:26.187 --> 00:01:31.311
+cross-checked by two independent
+reviewers and an expert.
+
+00:01:31.661 --> 00:01:35.984
+They cover ten human-centric tasks
+in five cognitive dimensions,
+
+00:01:35.984 --> 00:01:40.673
+from counting and existence to
+view-specific spatial geometry.
+
+00:01:41.123 --> 00:01:45.248
+We evaluate fourteen models.
+Given all the evidence,
+
+00:01:45.248 --> 00:01:49.643
+the best one, Gemini 3.5
+Flash, reaches 69 percent.
+
+00:01:49.643 --> 00:01:52.619
+But when models must gather
+the evidence themselves,
+
+00:01:52.619 --> 00:01:54.807
+every one of them loses accuracy.
+
+00:01:54.807 --> 00:01:58.887
+Gemini drops to 57 percent,
+far below humans at 83,
+
+00:01:58.887 --> 00:02:02.567
+and open-source models fall to around 30.
+
+00:02:02.567 --> 00:02:04.495
+The active rate explains why.
+
+00:02:04.495 --> 00:02:08.585
+Humans move to a new view in
+88 percent of the questions.
+
+00:02:08.585 --> 00:02:10.662
+Open-source models almost never move:
+
+00:02:10.662 --> 00:02:13.970
+they answer straight from
+the occluded start view.
+
+00:02:14.420 --> 00:02:19.431
+Why do models fail? First, they
+stop too early. Humans observe
+
+00:02:19.431 --> 00:02:24.761
+4.7 views per question; the most
+exploratory model, only 2.5.
+
+00:02:24.761 --> 00:02:30.344
+Second, they are overconfident. Gemini
+3.1 Flash-Lite reports 95 percent
+
+00:02:30.344 --> 00:02:36.404
+confidence when it stops, yet only 37
+percent of its answers are correct.
+
+00:02:36.404 --> 00:02:41.070
+Third, the bottleneck is evidence,
+not format. Giving a model the views
+
+00:02:41.070 --> 00:02:45.907
+it collected itself as a passive
+input adds only about two points.
+
+00:02:46.357 --> 00:02:50.731
+Here is a typical failure. Is there
+a red fuel container on the floor?
+
+00:02:50.731 --> 00:02:54.156
+From the start view, it is out
+of sight. Gemini answers no:
+
+00:02:54.156 --> 00:02:57.169
+"I am sure, if it was
+there, I would see it."
+
+00:02:57.169 --> 00:03:00.399
+Yet the container is in plain
+sight from two other views.
+
+00:03:00.399 --> 00:03:05.805
+For most models, over 70 percent of Active
+errors happen right at the start view.
+
+00:03:06.255 --> 00:03:11.535
+Can models learn to explore? We
+fine-tune a small open-source model,
+
+00:03:11.535 --> 00:03:17.165
+Qwen2.5-VL, with GRPO, adding an
+action reward for choosing to move.
+
+00:03:17.165 --> 00:03:23.318
+It does learn to move: the active rate
+jumps from 0.2 percent to 73 percent.
+
+00:03:23.318 --> 00:03:26.769
+But while Passive accuracy
+stays near 51 percent,
+
+00:03:26.769 --> 00:03:30.217
+Active accuracy falls from 30 to 18 percent.
+
+00:03:30.217 --> 00:03:34.984
+The model learns to move, but not when
+to stop, or how to fuse what it sees.
+
+00:03:35.434 --> 00:03:40.563
+In summary: passive multi-view skill
+does not yield active spatial reasoning.
+
+00:03:40.563 --> 00:03:45.606
+Models stop early and overconfidently,
+so the real gap is missing evidence.
+
+00:03:45.606 --> 00:03:49.605
+They must learn where to look, how
+to fuse views, and when to stop.
+
+00:03:50.055 --> 00:03:55.035
+The paper, code, and data are all
+available online. Thank you for watching.
