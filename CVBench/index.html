@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=20261215c">
+  <link rel="stylesheet" href="static/css/style.css?v=20261217">
 </head>
 <body>
 
@@ -241,6 +241,66 @@
       </table>
     </div>
     <p class="table-note">Results reported in the paper. “Blind” answers the questions without images. Parts of the benchmark were adjusted for release and&nbsp;reproducibility.</p>
+
+    <h3 class="results-update" id="newer-models">Newer open-source models</h3>
+    <p class="table-note">Open-source models not evaluated in the paper, run with the released benchmark and evaluation code (thinking disabled, greedy decoding, up to 8 frames per clip).</p>
+    <div class="result-tabs" role="tablist" aria-label="Result tables of newer models" data-tabs>
+      <button type="button" class="demo-tab" role="tab" aria-selected="true" aria-controls="res-new-spatial">Spatial tasks</button>
+      <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="res-new-temporal">Temporal tasks</button>
+    </div>
+
+    <div class="table-wrap results-wrap wide" id="res-new-spatial" role="tabpanel">
+      <table class="results">
+        <thead>
+          <tr class="span"><th rowspan="2">Model</th><th colspan="3" class="sep">Coarse-grained spatial</th><th colspan="3" class="sep">Fine-grained spatial</th><th colspan="3" class="sep">Average</th></tr>
+          <tr><th class="num sep">Counting</th><th class="num">Identity</th><th class="num">Contact</th><th class="num sep">Occlusion</th><th class="num">B-Part Contact</th><th class="num">Action Count</th><th class="num sep">Coarse</th><th class="num">Fine</th><th class="num">All</th></tr>
+        </thead>
+        <tbody>
+            <tr class="group"><td colspan="10"><span>Qwen</span></td></tr>
+            <tr><td>Qwen3.5-9B</td><td class="num sep"><b>33.7</b></td><td class="num">31.4</td><td class="num"><b>47.1</b></td><td class="num sep">29.0</td><td class="num">39.6</td><td class="num">41.3</td><td class="num sep">37.4</td><td class="num">36.7</td><td class="num all">37.0</td></tr>
+            <tr><td>Qwen3.5-27B</td><td class="num sep">28.6</td><td class="num">36.0</td><td class="num">45.4</td><td class="num sep">28.6</td><td class="num">42.2</td><td class="num">43.9</td><td class="num sep">36.7</td><td class="num">38.3</td><td class="num all">37.5</td></tr>
+            <tr><td>Qwen3.5-35B-A3B</td><td class="num sep">28.6</td><td class="num">34.5</td><td class="num">44.2</td><td class="num sep">33.3</td><td class="num">43.0</td><td class="num">40.4</td><td class="num sep">35.7</td><td class="num">38.9</td><td class="num all">37.3</td></tr>
+            <tr><td>Qwen3.6-27B</td><td class="num sep">31.7</td><td class="num"><b>37.5</b></td><td class="num">45.8</td><td class="num sep">27.8</td><td class="num">41.9</td><td class="num">42.2</td><td class="num sep"><b>38.4</b></td><td class="num">37.3</td><td class="num all">37.8</td></tr>
+            <tr><td>Qwen3.6-35B-A3B</td><td class="num sep">27.0</td><td class="num">34.5</td><td class="num">45.4</td><td class="num sep">25.9</td><td class="num">44.4</td><td class="num">43.9</td><td class="num sep">35.6</td><td class="num">38.1</td><td class="num all">36.9</td></tr>
+            <tr><td>Qwen3.8-27B</td><td class="num sep">28.6</td><td class="num">34.5</td><td class="num">46.7</td><td class="num sep">31.4</td><td class="num">42.6</td><td class="num">36.1</td><td class="num sep">36.6</td><td class="num">36.7</td><td class="num all">36.6</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td class="num sep">29.4</td><td class="num">35.6</td><td class="num">45.8</td><td class="num sep"><b>35.3</b></td><td class="num"><b>44.8</b></td><td class="num">37.4</td><td class="num sep">36.9</td><td class="num"><b>39.2</b></td><td class="num all"><b>38.1</b></td></tr>
+            <tr class="group"><td colspan="10"><span>LLaVA-OneVision</span></td></tr>
+            <tr><td>LLaVA-OneVision-2-8B</td><td class="num sep">30.2</td><td class="num">31.4</td><td class="num">43.8</td><td class="num sep">26.7</td><td class="num">35.6</td><td class="num">37.0</td><td class="num sep">35.1</td><td class="num">33.1</td><td class="num all">34.1</td></tr>
+            <tr><td>LLaVA-OneVision-2.5-4B</td><td class="num sep">28.2</td><td class="num">27.2</td><td class="num">43.3</td><td class="num sep">30.2</td><td class="num">39.6</td><td class="num">37.8</td><td class="num sep">32.9</td><td class="num">35.9</td><td class="num all">34.4</td></tr>
+            <tr><td>LLaVA-OneVision-2.5-9B</td><td class="num sep">30.2</td><td class="num">27.6</td><td class="num"><b>47.1</b></td><td class="num sep">30.6</td><td class="num">40.4</td><td class="num"><b>45.7</b></td><td class="num sep">34.9</td><td class="num">38.9</td><td class="num all">36.9</td></tr>
+            <tr class="group"><td colspan="10"><span>Molmo</span></td></tr>
+            <tr><td>Molmo2-8B</td><td class="num sep">26.2</td><td class="num">29.9</td><td class="num">33.3</td><td class="num sep">28.6</td><td class="num">36.7</td><td class="num">39.1</td><td class="num sep">29.8</td><td class="num">34.8</td><td class="num all">32.3</td></tr>
+            <tr><td>Molmo3-8B</td><td class="num sep">26.6</td><td class="num">30.7</td><td class="num">36.7</td><td class="num sep">30.6</td><td class="num">37.4</td><td class="num">34.8</td><td class="num sep">31.3</td><td class="num">34.3</td><td class="num all">32.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap results-wrap wide" id="res-new-temporal" role="tabpanel" hidden>
+      <table class="results">
+        <thead>
+          <tr class="span"><th rowspan="2">Model</th><th colspan="3" class="sep">Coarse-grained temporal</th><th colspan="3" class="sep">Fine-grained temporal</th><th colspan="3" class="sep">Average</th></tr>
+          <tr><th class="num sep">Trajectory</th><th class="num">Rep-Count</th><th class="num">Motion</th><th class="num sep">B-Part R-Count</th><th class="num">B-Part Order</th><th class="num">B-Part Contact</th><th class="num sep">Coarse</th><th class="num">Fine</th><th class="num">All</th></tr>
+        </thead>
+        <tbody>
+            <tr class="group"><td colspan="10"><span>Qwen</span></td></tr>
+            <tr><td>Qwen3.5-9B</td><td class="num sep">39.6</td><td class="num">29.6</td><td class="num">35.0</td><td class="num sep">32.1</td><td class="num">39.2</td><td class="num">37.6</td><td class="num sep">34.7</td><td class="num">36.3</td><td class="num all">35.5</td></tr>
+            <tr><td>Qwen3.5-27B</td><td class="num sep">38.8</td><td class="num">24.8</td><td class="num">40.8</td><td class="num sep"><b>40.1</b></td><td class="num">40.8</td><td class="num">41.6</td><td class="num sep">34.8</td><td class="num"><b>40.8</b></td><td class="num all">37.8</td></tr>
+            <tr><td>Qwen3.5-35B-A3B</td><td class="num sep">41.2</td><td class="num">22.4</td><td class="num">40.0</td><td class="num sep">29.8</td><td class="num">43.2</td><td class="num"><b>42.7</b></td><td class="num sep">34.5</td><td class="num">38.6</td><td class="num all">36.6</td></tr>
+            <tr><td>Qwen3.6-27B</td><td class="num sep">38.0</td><td class="num"><b>31.6</b></td><td class="num">41.3</td><td class="num sep">37.7</td><td class="num">41.6</td><td class="num">41.2</td><td class="num sep">36.9</td><td class="num">40.2</td><td class="num all"><b>38.5</b></td></tr>
+            <tr><td>Qwen3.6-35B-A3B</td><td class="num sep">40.8</td><td class="num">23.2</td><td class="num">38.8</td><td class="num sep">32.1</td><td class="num">41.6</td><td class="num">37.6</td><td class="num sep">34.3</td><td class="num">37.1</td><td class="num all">35.7</td></tr>
+            <tr><td>Qwen3.8-27B</td><td class="num sep"><b>45.3</b></td><td class="num">21.6</td><td class="num">41.7</td><td class="num sep">30.6</td><td class="num">40.8</td><td class="num">40.4</td><td class="num sep">36.2</td><td class="num">37.2</td><td class="num all">36.7</td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td class="num sep">40.0</td><td class="num">27.6</td><td class="num"><b>46.3</b></td><td class="num sep">26.2</td><td class="num"><b>45.6</b></td><td class="num">41.6</td><td class="num sep"><b>38.0</b></td><td class="num">37.8</td><td class="num all">37.9</td></tr>
+            <tr class="group"><td colspan="10"><span>LLaVA-OneVision</span></td></tr>
+            <tr><td>LLaVA-OneVision-2-8B</td><td class="num sep">36.7</td><td class="num">24.0</td><td class="num">34.2</td><td class="num sep">34.1</td><td class="num">37.2</td><td class="num">36.9</td><td class="num sep">31.6</td><td class="num">36.1</td><td class="num all">33.8</td></tr>
+            <tr><td>LLaVA-OneVision-2.5-4B</td><td class="num sep">37.1</td><td class="num">18.0</td><td class="num">36.3</td><td class="num sep">27.8</td><td class="num">40.0</td><td class="num">39.6</td><td class="num sep">30.5</td><td class="num">35.8</td><td class="num all">33.1</td></tr>
+            <tr><td>LLaVA-OneVision-2.5-9B</td><td class="num sep">38.8</td><td class="num">18.4</td><td class="num">36.7</td><td class="num sep">25.8</td><td class="num">38.4</td><td class="num">36.1</td><td class="num sep">31.3</td><td class="num">33.4</td><td class="num all">32.4</td></tr>
+            <tr class="group"><td colspan="10"><span>Molmo</span></td></tr>
+            <tr><td>Molmo2-8B</td><td class="num sep">38.8</td><td class="num">25.6</td><td class="num">38.3</td><td class="num sep">30.2</td><td class="num">34.4</td><td class="num">29.8</td><td class="num sep">34.2</td><td class="num">31.5</td><td class="num all">32.8</td></tr>
+            <tr><td>Molmo3-8B</td><td class="num sep">36.7</td><td class="num">22.8</td><td class="num">40.4</td><td class="num sep">31.3</td><td class="num">36.0</td><td class="num">31.4</td><td class="num sep">33.3</td><td class="num">32.9</td><td class="num all">33.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">These runs use the released version of the benchmark, so they are not directly comparable with the paper results above. Molmo3-8B reads the images of temporal questions (up to 32) at one crop each to fit its 16k-token context.</p>
   </div>
 </section>
 
@@ -253,12 +313,12 @@
       <article class="card">
         <p class="big">34.8 <small>vs.</small> 38.6</p>
         <h3>Closed-source models lead</h3>
-        <p>Every closed-source model beats the best open-source model, InternVL3-78B, on both spatial and temporal tasks.</p>
+        <p>In the paper's evaluation, every closed-source model beats the best open-source model, InternVL3-78B, on both spatial and temporal tasks.</p>
       </article>
       <article class="card">
         <p class="big">34.8 → 32.8</p>
         <h3>Temporal is harder</h3>
-        <p>Every model scores lower on temporal tasks (here InternVL3-78B); trajectory summarization is among the hardest.</p>
+        <p>Every model in the paper scores lower on temporal tasks (here InternVL3-78B); trajectory summarization is among the hardest.</p>
       </article>
       <article class="card">
         <p class="big">41.2 → 35.5</p>

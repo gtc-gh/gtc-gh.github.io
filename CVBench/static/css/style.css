@@ -487,3 +487,5 @@ table.results tr.human td b { color: inherit; }
   .cards.four { grid-template-columns: 1fr; }
   .view-grid { gap: 6px; }
 }
+/* Newer models (results update) */
+h3.results-update { text-align: center; font-size: 22px; margin: 56px 0 4px; }
